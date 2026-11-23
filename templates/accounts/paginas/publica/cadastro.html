@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eff6ff" />
+    <meta name="description" content="Conheça a tela de cadastro da Vocare." />
+    <title>Comece sua jornada — Vocare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/cadastro.css' %}" />
+    <script src="{% static 'js/cadastro.js' %}" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <section class="signup-panel" aria-labelledby="titulo-cadastro">
+        <div class="form-container">
+          <h1 class="signup-title" id="titulo-cadastro">
+            Criar uma conta
+            <img class="signup-logo" src="{% static 'assets/modal-vocare-logo.png' %}" alt="Vocare" />
+          </h1>
+
+          <form id="formulario-cadastro" method="post" action="{% url 'cadastro' %}">
+            {% csrf_token %}
+            {% if messages %}{% for message in messages %}<p class="form-message" role="status">{{ message }}</p>{% endfor %}{% endif %}
+
+            <div class="name-grid">
+              <div class="field">
+                <label for="nome">Nome</label>
+                <input id="nome" name="nome" type="text" placeholder="Seu nome" autocomplete="given-name" required />
+              </div>
+              <div class="field">
+                <label for="sobrenome">Sobrenome</label>
+                <input id="sobrenome" name="sobrenome" type="text" placeholder="Seu sobrenome" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="email-cadastro">E-mail</label>
+              <input id="email-cadastro" name="email" type="email" placeholder="vocare@exemplo.com" autocomplete="email" required />
+            </div>
+
+            <div class="field">
+              <label for="senha-cadastro">Senha</label>
+              <div class="password-wrapper">
+                <input id="senha-cadastro" name="senha" type="password" placeholder="Digite sua senha" autocomplete="new-password" required />
+                <button class="toggle-password" id="alternar-senha" type="button" aria-label="Mostrar senha" aria-pressed="false">Mostrar</button>
+              </div>
+            </div>
+
+            <label class="check-line" for="aceite-termos">
+              <input id="aceite-termos" name="aceite-termos" type="checkbox" required />
+              <span>Li e concordo com os <a href="index.html#footer-legal">Termos de uso e Privacidade</a></span>
+            </label>
+
+            <button class="submit-btn" type="submit">Criar conta</button>
+          </form>
+
+          <p class="login-text">Já possui uma conta? <a href="{% url 'lading_page' %}#login">Entrar</a></p>
+        </div>
+      </section>
+
+      <aside class="visual-panel" aria-label="Mensagem sobre escolhas de carreira">
+        <div class="visual-content">
+          <div class="accent-line" aria-hidden="true"></div>
+          <p class="eyebrow">SUA JORNADA COMEÇA COM UMA DESCOBERTA</p>
+          <blockquote>
+            “A carreira é o curso de vida de uma pessoa ao encontrar uma série de tarefas de desenvolvimento e tentar enfrentá-las de modo a tornar-se o tipo de pessoa que deseja ser.”
+          </blockquote>
+          <cite class="quote-author">Donald E. Super</cite>
+          <div class="blue-orb orb-one" aria-hidden="true"></div>
+          <div class="blue-orb orb-two" aria-hidden="true"></div>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>

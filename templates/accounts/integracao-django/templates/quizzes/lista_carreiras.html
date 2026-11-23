@@ -1,0 +1,35 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carreiras — Vocare</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+  </head>
+  <body>
+    <div class="authenticated-shell">
+      <aside class="sidebar">
+        <a class="brand" href="{% url 'home' %}"><img src="{% static 'assets/vocare-logo.png' %}" alt="Vocare" /></a>
+        <nav class="side-nav" aria-label="Navegação principal">
+          <a class="side-link" href="{% url 'home' %}">Visão geral</a>
+          <a class="side-link" href="{% url 'lista_quizzes' %}">Quizzes</a>
+          <a class="side-link is-active" href="{% url 'lista_carreiras' %}">Carreiras</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="side-link more-link" type="submit">Sair</button></form>
+        </div>
+      </aside>
+      <main class="home-main" id="conteudo">
+        <section class="quiz-screen">
+          <header class="quiz-heading"><h1>Carreiras</h1><p>Explore as carreiras disponíveis no Vocare.</p></header>
+          <div class="quiz-list">
+            {% for carreira in carreiras %}
+              <article class="quiz-card card-analytic"><div class="card-copy"><h2>{{ carreira.nome }}</h2>{% if carreira.descricao %}<p>{{ carreira.descricao }}</p>{% endif %}</div></article>
+            {% empty %}<p class="quiz-empty-state">Ainda não há carreiras cadastradas.</p>{% endfor %}
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

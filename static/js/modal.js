@@ -70,11 +70,6 @@
     toggleButton.setAttribute('aria-label', showPassword ? 'Ocultar senha' : 'Mostrar senha');
   });
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    window.location.assign('pagina-em-branco.html');
-  });
-
   window.LoginModal = { open: openModal, close: closeModal };
 
   if (window.location.hash === '#login') openModal();
