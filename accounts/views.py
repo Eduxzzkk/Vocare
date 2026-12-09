@@ -14,6 +14,10 @@ def lading_page(request):
     return render(request, "accounts/paginas/publica/index.html")
 
 
+def sobre_nos(request):
+    return render(request, "accounts/paginas/publica/sobre_nos.html")
+
+
 def login_view(request):
     if request.user.is_authenticated:
         return redirect("home")
@@ -79,4 +83,24 @@ def logout_view(request):
 
 @login_required(login_url="login")
 def home(request):
-    return redirect("lista_quizzes")
+    return render(
+        request,
+        "accounts/paginas/autenticada/home.html",
+        {
+            "dashboard_preview": False,
+            "dashboard_nome": request.user.nome,
+            "dashboard_email": request.user.email,
+        },
+    )
+
+
+def home_preview(request):
+    return render(
+        request,
+        "accounts/paginas/autenticada/home.html",
+        {
+            "dashboard_preview": True,
+            "dashboard_nome": "Marina Costa",
+            "dashboard_email": "marina.costa@exemplo.com",
+        },
+    )

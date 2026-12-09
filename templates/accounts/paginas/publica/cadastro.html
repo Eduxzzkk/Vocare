@@ -10,8 +10,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     {% load static %}
-    <link rel="stylesheet" href="{% static 'css/cadastro.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/cadastro.css' %}?v=4" />
     <script src="{% static 'js/cadastro.js' %}" defer></script>
+    <link rel="stylesheet" href="{% static 'css/termos-modal.css' %}?v=1" />
+    <script src="{% static 'js/termos-modal.js' %}?v=1" defer></script>
   </head>
   <body>
     <main class="page">
@@ -52,7 +54,7 @@
 
             <label class="check-line" for="aceite-termos">
               <input id="aceite-termos" name="aceite-termos" type="checkbox" required />
-              <span>Li e concordo com os <a href="index.html#footer-legal">Termos de uso e Privacidade</a></span>
+              <span>Li e concordo com os <a href="#termos-modal" id="abrir-termos" data-abrir-termos aria-haspopup="dialog" aria-controls="termos-modal">Termos de Uso e Privacidade</a></span>
             </label>
 
             <button class="submit-btn" type="submit">Criar conta</button>
@@ -64,8 +66,6 @@
 
       <aside class="visual-panel" aria-label="Mensagem sobre escolhas de carreira">
         <div class="visual-content">
-          <div class="accent-line" aria-hidden="true"></div>
-          <p class="eyebrow">SUA JORNADA COMEÇA COM UMA DESCOBERTA</p>
           <blockquote>
             “A carreira é o curso de vida de uma pessoa ao encontrar uma série de tarefas de desenvolvimento e tentar enfrentá-las de modo a tornar-se o tipo de pessoa que deseja ser.”
           </blockquote>
@@ -75,5 +75,7 @@
         </div>
       </aside>
     </main>
+        {% include 'accounts/paginas/publica/termos_modal.html' %}
+
   </body>
 </html>

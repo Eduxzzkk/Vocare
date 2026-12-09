@@ -1,6 +1,116 @@
-<h1>Carreiras:</h1>
-<ul>
-    {% for carreira in carreiras %}
-    <li><a href="/carreiras/{{carreira.id}}/">{{carreira.nome}}</a></li>
-    {% endfor %}
-</ul>
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Explore as carreiras cadastradas na plataforma Vocare." />
+    <title>Carreiras — Vocare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/carreiras.css' %}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para as carreiras</a>
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Menu do Vocare">
+        <div class="brand">
+          <img src="{% static 'assets/vocare-logo.png' %}" alt="Vocare" />
+        </div>
+        <nav class="side-nav" aria-label="Navegação principal">
+          <a class="side-link" href="{% url 'home' %}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Visão geral
+          </a>
+          <a class="side-link" href="{% url 'lista_quizzes' %}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2v15H5v-15a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Quizzes
+          </a>
+          <a class="side-link is-active" href="{% url 'lista_carreiras' %}" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Carreiras
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <form class="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="side-link more-link" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sair
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <main class="dashboard-main careers-main" id="conteudo">
+        <header class="careers-page-heading">
+          <div>
+            <h1>Carreiras</h1>
+            <p class="careers-intro">Conheça as possibilidades cadastradas e explore as dimensões relacionadas a cada carreira.</p>
+          </div>
+        </header>
+
+        <section class="recommended-section" aria-labelledby="recommended-title">
+          <div class="recommended-heading">
+            <div>
+              <h2 id="recommended-title">Recomendadas para você</h2>
+            </div>
+          </div>
+
+          {# Pode receber 'recomendacoes' ou 'ranking'; ambos contêm pares (Carreira, afinidade). #}
+          {% if recomendacoes %}
+              <div class="career-grid recommended-grid">
+              {% for carreira, afinidade in recomendacoes|slice:":3" %}
+                {% include "carreiras/includes/recommended_career_card.html" with carreira=carreira afinidade=afinidade posicao=forloop.counter %}
+              {% endfor %}
+            </div>
+          {% elif ranking %}
+            <div class="career-grid recommended-grid">
+              {% for carreira, afinidade in ranking|slice:":3" %}
+                {% include "carreiras/includes/recommended_career_card.html" with carreira=carreira afinidade=afinidade posicao=forloop.counter %}
+              {% endfor %}
+            </div>
+          {% else %}
+            {% with carreira_demo=carreiras|first %}
+              {% if carreira_demo %}
+                <div class="career-grid recommended-grid" aria-label="Card de demonstração de recomendação">
+                  {% include "carreiras/includes/recommended_career_card.html" with carreira=carreira_demo demonstracao=True %}
+                </div>
+              {% endif %}
+            {% endwith %}
+          {% endif %}
+        </section>
+
+        {% if carreiras %}
+          <section class="career-catalog" id="biblioteca" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+              <h2 id="catalog-title">Biblioteca de Carreiras</h2>
+              <label class="career-search-wrap" for="career-search">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="career-search" type="search" placeholder="Buscar carreira" autocomplete="off" />
+              </label>
+            </div>
+            <div class="career-grid" id="career-grid">
+              {% for carreira in carreiras %}
+                {% include "carreiras/includes/career_card.html" with carreira=carreira %}
+              {% endfor %}
+            </div>
+            <p class="career-no-results" id="career-no-results" hidden>Nenhuma carreira corresponde à sua busca.</p>
+          </section>
+        {% else %}
+          <section class="career-empty-state" aria-labelledby="career-empty-title">
+            <span class="career-empty-symbol" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            </span>
+            <h2 id="career-empty-title">Nenhuma carreira cadastrada ainda</h2>
+            <p>Quando novas carreiras forem adicionadas à plataforma, elas aparecerão aqui.</p>
+          </section>
+        {% endif %}
+      </main>
+    </div>
+    <script src="{% static 'js/carreiras.js' %}" defer></script>
+  </body>
+</html>

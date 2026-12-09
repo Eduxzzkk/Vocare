@@ -1,4 +1,6 @@
-# Integração da aba Quizzes com Django
+# Compatibilidade de templates legados de Quizzes com Django
+
+> **Atenção:** este pacote pertence ao fluxo antigo de `core.views`. As rotas atualmente incluídas em `vocare/urls.py` renderizam `templates/quizzes/` e `templates/carreiras/`. Use o [guia principal](../../../README-INTEGRACAO-FRONTEND.md) para integrar as páginas ativas. Não copie estes arquivos por cima dos templates ativos sem alinhar primeiro as views e os modelos com a equipe.
 
 Esta pasta contém a versão de Front-end preparada para usar as rotas e os dados existentes no projeto `Vocare-quizzes`. Os arquivos não adicionam nem alteram views, modelos, serviços ou URLs do Back-end.
 

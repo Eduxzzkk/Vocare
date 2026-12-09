@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f8ff" />
+    <meta name="description" content="Conheça por que a Vocare foi criada e como sua proposta apoia jovens e adultos diante de escolhas e transições profissionais." />
+    <title>Sobre nós — Vocare, orientação vocacional e profissional</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/termos-modal.css' %}?v=1" />
+    <link rel="stylesheet" href="{% static 'css/sobre-nos.css' %}?v=5" />
+    <script src="{% static 'js/termos-modal.js' %}?v=1" defer></script>
+    <script src="{% static 'js/team.js' %}" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="site-header">
+      <div class="container nav-wrap about-nav-wrap">
+        <a class="brand" href="{% url 'lading_page' %}" aria-label="Vocare — página inicial">
+          <img class="brand-logo" src="{% static 'assets/vocare-logo.png' %}" alt="Vocare" />
+        </a>
+      </div>
+    </header>
+
+    <main id="conteudo" class="about-page">
+      <section class="about-hero" aria-labelledby="about-title">
+        <div class="container about-copy">
+          <p class="about-kicker"><span>SOBRE O</span><img class="about-kicker-logo" src="{% static 'assets/vocare-logo.png' %}" alt="Vocare" /></p>
+          <h1 id="about-title">Uma exploração para reconhecer o seu caminho profissional ideal</h1>
+        </div>
+      </section>
+
+      <section class="about-proposal" aria-labelledby="proposal-title">
+        <div class="container">
+          <header class="about-section-heading">
+            <p class="about-kicker">NOSSA PLATAFORMA</p>
+            <h2 id="proposal-title">Autoconhecimento, informação e autonomia</h2>
+            <p class="about-section-intro">A plataforma transforma dúvidas sobre o futuro em possibilidades para explorar, com recursos acessíveis e no ritmo de cada pessoa.</p>
+          </header>
+          <ul class="about-topics">
+            <li><strong>Missão</strong><span>Apoiar jovens e adultos em momentos de escolha ou mudança profissional, ajudando a reduzir dúvidas por meio do autoconhecimento, da informação e da reflexão sobre caminhos possíveis.</span></li>
+            <li><strong>Público</strong><span>Estudantes que estão concluindo o Ensino Médio e precisam explorar possibilidades, além de adultos que reavaliam sua trajetória, buscam recolocação ou consideram uma transição de carreira.</span></li>
+            <li><strong>Proposta</strong><span>Reunir testes progressivos, exploração de profissões e informações sobre formação e mercado de trabalho para relacionar interesses e habilidades a opções de carreira. Os resultados são orientativos e apoiam a decisão pessoal.</span></li>
+            <li><strong>Valores</strong><span>Acolhimento, acessibilidade, autonomia e respeito às diferentes trajetórias. Cada pessoa deve poder explorar opções no próprio ritmo, com informação clara e sem receber uma decisão pronta sobre seu futuro.</span></li>
+          </ul>
+          <p class="about-guidance-note"><strong>Design Thinking:</strong> abordagem centrada nas pessoas: compreende necessidades, define problemas, cria ideias e aprende com protótipos e testes. Usamos essa lógica para responder às dúvidas sobre escolhas profissionais com recursos claros e acessíveis.</p>
+        </div>
+      </section>
+
+      <section class="team-section about-team-section" id="equipe" aria-labelledby="team-heading">
+        <div class="container">
+          <header class="team-header">
+            <h2 id="team-heading">Nossos desenvolvedores</h2>
+          </header>
+
+          <ul class="team-grid about-team-grid" aria-label="Equipe de desenvolvimento Vocare">
+            <li class="team-card team-card-reveal about-team-member">
+              <article class="about-team-profile">
+                <div class="team-photo about-team-photo"><img src="{% static 'assets/team-developer-2.jpeg' %}" alt="Foto de Kathleen Moraes" loading="lazy" /></div>
+                <div class="about-team-copy"><h3>Kathleen Moraes</h3><p>Responsável pela monografia do projeto, documentação da plataforma e pelos termos jurídicos de uso e privacidade.</p></div>
+              </article>
+            </li>
+            <li class="team-card team-card-reveal about-team-member">
+              <article class="about-team-profile">
+                <div class="team-photo about-team-photo"><img src="{% static 'assets/team-developer-2-photo.jpeg' %}" alt="Foto de Enzo Vieira" loading="lazy" /></div>
+                <div class="about-team-copy"><h3>Enzo Vieira</h3><p>Atua no desenvolvimento backend da plataforma, utilizando Python como principal linguagem. Especializado em métodos Git e GitHub.</p></div>
+              </article>
+            </li>
+            <li class="team-card team-card-reveal about-team-member">
+              <article class="about-team-profile">
+                <div class="team-photo about-team-photo"><img src="{% static 'assets/team-developer-1.jpeg' %}" alt="Foto de Marcelly Cristina" loading="lazy" /></div>
+                <div class="about-team-copy"><h3>Marcelly Cristina</h3><p>Atua na estrutura, estilização e comportamento das páginas Vocare, adotando linguagens como HTML, CSS e JavaScript.</p></div>
+              </article>
+            </li>
+            <li class="team-card team-card-reveal about-team-member">
+              <article class="about-team-profile">
+                <div class="team-photo about-team-photo"><img src="{% static 'assets/team-developer-4.jpeg' %}" alt="Foto de Rodrigo Oliveira" loading="lazy" /></div>
+                <div class="about-team-copy"><h3>Rodrigo Oliveira</h3><p>Atua no banco e no cruzamento de dados da plataforma, adotando Django como framework. Principal idealizador do site.</p></div>
+              </article>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer about-footer" aria-label="Rodapé">
+      <div class="container footer-content">
+        <div class="footer-grid">
+          <div class="footer-brand-column">
+            <a class="footer-brand" href="{% url 'lading_page' %}" aria-label="Vocare — início">
+              <img src="{% static 'assets/vocare-footer-logo.png' %}" alt="Vocare" />
+            </a>
+          </div>
+          <nav class="footer-column" aria-labelledby="about-footer-links">
+            <h3 id="about-footer-links">Links</h3>
+            <a href="{% url 'lading_page' %}">Início</a>
+            <a href="{% url 'sobre_nos' %}" aria-current="page">Sobre nós</a>
+            <a class="footer-legal-label" href="#termos-modal" data-abrir-termos aria-haspopup="dialog" aria-controls="termos-modal">Termos de Uso e Privacidade</a>
+          </nav>
+          <section class="footer-column">
+            <h3>Contato</h3>
+            <a href="mailto:vocare.contato@gmail.com">vocare.contato@gmail.com</a>
+          </section>
+          <section class="footer-column">
+            <h3>Redes sociais</h3>
+            <div class="footer-social" role="list" aria-label="Redes sociais da Vocare">
+              <a class="footer-social-icon" role="listitem" href="https://www.instagram.com/vocare_site/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg></a>
+              <a class="footer-social-icon" role="listitem" href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X, antigo Twitter" title="X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.6 5.5 22H2.3l7.3-8.4L1.8 2h6.5l4.5 6.8L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg></a>
+            </div>
+          </section>
+        </div>
+        <div class="footer-bottom"><p>© 2026 Vocare. Todos os direitos reservados.</p></div>
+      </div>
+    </footer>
+
+    {% include 'accounts/paginas/publica/termos_modal.html' %}
+
+  </body>
+</html>

@@ -1,2 +1,79 @@
-<h1>{{carreira.nome}}</h1>
-<p>{{carreira.descricao}}</p>
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Conheça {{ carreira.nome }} e suas dimensões relacionadas na plataforma Vocare." />
+    <title>{{ carreira.nome }} — Carreiras — Vocare</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/carreiras.css' %}" />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="dashboard-shell">
+      <aside class="sidebar" aria-label="Menu do Vocare">
+        <div class="brand">
+          <img src="{% static 'assets/vocare-logo.png' %}" alt="Vocare" />
+        </div>
+        <nav class="side-nav" aria-label="Navegação principal">
+          <a class="side-link" href="{% url 'home' %}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Visão geral
+          </a>
+          <a class="side-link" href="{% url 'lista_quizzes' %}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2v15H5v-15a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            Quizzes
+          </a>
+          <a class="side-link is-active" href="{% url 'lista_carreiras' %}" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            Carreiras
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <form class="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="side-link more-link" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sair
+            </button>
+          </form>
+        </div>
+      </aside>
+
+      <main class="dashboard-main careers-main" id="conteudo">
+        <a class="careers-back-link" href="{% url 'lista_carreiras' %}">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Voltar para carreiras
+        </a>
+        <header class="career-detail-heading">
+          <p class="careers-kicker">CARREIRA</p>
+          <h1>{{ carreira.nome }}</h1>
+          {% if carreira.descricao %}
+            <p class="career-detail-description">{{ carreira.descricao }}</p>
+          {% else %}
+            <p class="career-detail-description career-description-empty">Descrição ainda não cadastrada.</p>
+          {% endif %}
+        </header>
+
+        <section class="career-detail-panel" aria-labelledby="dimensions-title">
+          <h2 id="dimensions-title">Dimensões relacionadas</h2>
+          <ul class="career-dimension-list">
+            {% for item in carreira.perfil.all %}
+              <li>
+                <span class="dimension-marker" aria-hidden="true"></span>
+                <span>{{ item.dimensao.nome }}</span>
+              </li>
+            {% empty %}
+              <li class="career-detail-empty">Ainda não há dimensões associadas a esta carreira.</li>
+            {% endfor %}
+          </ul>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -107,7 +107,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #67a7f4; outline-offs
 .footer-content { position: relative; z-index: 1; }
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(155px, .9fr) minmax(140px, .8fr) minmax(190px, 1.1fr) minmax(190px, 1.1fr);
+  grid-template-columns: minmax(155px, .9fr) repeat(3, minmax(140px, 1fr));
   gap: clamp(20px, 3.5vw, 44px);
   padding: 0 0 24px;
 }

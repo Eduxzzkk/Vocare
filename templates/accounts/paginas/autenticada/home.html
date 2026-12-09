@@ -1,97 +1,124 @@
+{% load static %}
 <!doctype html>
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f7fc" />
-    <meta name="description" content="Explore os quizzes vocacionais da Vocare." />
-    <title>Quizzes — Vocare</title>
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Acompanhe sua jornada vocacional na plataforma Vocare." />
+    <title>Visão geral — Vocare</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    {% load static %}
-    <link rel="stylesheet" href="{% static 'css/home.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}" />
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para os quizzes</a>
-    <div class="authenticated-shell">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <div class="dashboard-shell">
       <aside class="sidebar" aria-label="Menu do Vocare">
-        <a class="brand" href="/accounts/home/" aria-label="Vocare — página inicial autenticada">
-          <img src="../../assets/vocare-logo.png" alt="Vocare" />
-        </a>
+        <div class="brand">
+          <img src="{% static 'assets/vocare-logo.png' %}" alt="Vocare" />
+        </div>
         <nav class="side-nav" aria-label="Navegação principal">
-          <a class="side-link" href="/accounts/home/">
+          <a class="side-link is-active" href="{% url 'home' %}" aria-current="page">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 21v-7h6v7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
             Visão geral
           </a>
-          <a class="side-link is-active" href="/quizzes/" aria-current="page">
+          <a class="side-link" href="{% url 'lista_quizzes' %}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h10a2 2 0 0 1 2 2v15H5v-15a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             Quizzes
           </a>
-          <a class="side-link" href="/carreiras/">
+          <a class="side-link" href="{% url 'lista_carreiras' %}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="m15.8 8.2-2.2 5.4-5.4 2.2 2.2-5.4 5.4-2.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
             Carreiras
           </a>
-          <span class="side-link is-unavailable" aria-disabled="true" title="Seção ainda sem rota no Back-end">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5.5h6a3 3 0 0 1 3 3v11h-6a3 3 0 0 0-3 1v-15Zm15 0h-6a3 3 0 0 0-3 3v11h6a3 3 0 0 1 3 1v-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
-            Biblioteca
-          </span>
-          <span class="side-link is-unavailable" aria-disabled="true" title="Seção ainda sem rota no Back-end">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5.5h16v11H11l-5 3v-3H4v-11Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 10h8m-8 3h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            Fórum
-          </span>
         </nav>
         <div class="sidebar-bottom">
-          <form class="logout-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="side-link more-link" type="submit">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Sair
-          </button></form>
+          <form class="logout-form" method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button class="side-link more-link" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Sair
+            </button>
+          </form>
         </div>
       </aside>
 
-      <main class="home-main" id="conteudo">
-        <section class="quiz-screen" id="quizzes" aria-labelledby="quizzes-title">
-          <header class="quiz-heading">
-            <h1 id="quizzes-title">Quizzes</h1>
-            <p class="quiz-instructions">Escolha um quiz, clique em “Iniciar Quizz” e responda às perguntas selecionando uma alternativa por etapa.</p>
-          </header>
-          <div class="quiz-list" id="lista-quizzes" aria-label="Lista de quizzes"></div>
-          <p class="quiz-empty-state" id="estado-vazio-quizzes" hidden>Ainda não há quizzes cadastrados. Quando novos quizzes estiverem disponíveis, eles aparecerão aqui.</p>
-        </section>
+      <main class="dashboard-main" id="conteudo">
+        <header class="page-heading">
+          <h1>Visão Geral</h1>
+          <span class="preview-badge">Perfil conectado</span>
+        </header>
 
-        <section class="quiz-screen quiz-session" id="tela-perguntas" aria-labelledby="titulo-pergunta" hidden>
-          <div class="session-heading">
-            <h1 id="titulo-quiz-atual"></h1>
-            <div class="progress-heading">
-              <span id="progresso-texto" aria-live="polite"></span>
-              <span id="progresso-percentual"></span>
+        <section class="profile-card" aria-labelledby="profile-title">
+          <img class="profile-avatar" src="{% static 'assets/profile-icon.png' %}" alt="Ícone de perfil" />
+          <div class="profile-details">
+            <div class="profile-title-row">
+              <div>
+                <p class="profile-label">Nome</p>
+                <h2 id="profile-title">{{ dashboard_nome }}</h2>
+              </div>
+              <button class="button-primary edit-button" id="open-profile-editor" type="button" aria-label="Editar perfil" title="Editar perfil" aria-haspopup="dialog" aria-controls="profile-editor">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5.5 4 4M4 20l4.4-.9L19 8.5a2.1 2.1 0 0 0-3-3L5.4 16.1 4 20Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
             </div>
-            <div class="progress-track" role="progressbar" aria-label="Progresso do quiz" aria-valuemin="0" aria-valuemax="100" id="barra-progresso">
-              <span id="barra-progresso-preenchida"></span>
+            <dl class="profile-fields">
+              <div><dt>E-mail</dt><dd id="profile-email">{{ dashboard_email }}</dd></div>
+              <div><dt>Senha</dt><dd class="password-placeholder">••••••••••••</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <section class="activity-section" aria-labelledby="activity-title">
+          <div class="section-heading">
+            <h2 class="display-heading" id="activity-title">Seu Progresso</h2>
+          </div>
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div><p class="stat-label">Quizzes realizados</p><p class="stat-value">8</p></div>
+            </article>
+            <article class="stat-card">
+              <div><p class="stat-label">Dimensões exploradas</p><p class="stat-value">5</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="scores-section" aria-labelledby="scores-title">
+          <div class="section-heading scores-heading">
+            <div>
+              <h2 class="display-heading" id="scores-title">Pontuação por dimensão</h2>
             </div>
-            <p class="question-alert" id="aviso-respostas" role="status" aria-live="polite" hidden></p>
           </div>
-          <div class="question-card" id="conteudo-pergunta" aria-live="polite"></div>
-          <div class="question-actions">
-            <button class="button-secondary" id="pergunta-anterior" type="button">Anterior</button>
-            <button class="button-primary" id="proxima-pergunta" type="button" disabled>Próxima pergunta</button>
-          </div>
+          <ol class="score-list">
+            <li class="score-row"><span class="score-position">01</span><div class="score-info"><div class="score-label"><h3>Investigação</h3><span>42 pontos</span></div><div class="score-track"><span style="--score: 84%"></span></div></div></li>
+            <li class="score-row"><span class="score-position">02</span><div class="score-info"><div class="score-label"><h3>Comunicação</h3><span>35 pontos</span></div><div class="score-track"><span style="--score: 70%"></span></div></div></li>
+            <li class="score-row"><span class="score-position">03</span><div class="score-info"><div class="score-label"><h3>Criatividade</h3><span>31 pontos</span></div><div class="score-track"><span style="--score: 62%"></span></div></div></li>
+            <li class="score-row"><span class="score-position">04</span><div class="score-info"><div class="score-label"><h3>Organização</h3><span>24 pontos</span></div><div class="score-track"><span style="--score: 48%"></span></div></div></li>
+            <li class="score-row"><span class="score-position">05</span><div class="score-info"><div class="score-label"><h3>Cuidado</h3><span>18 pontos</span></div><div class="score-track"><span style="--score: 36%"></span></div></div></li>
+          </ol>
         </section>
 
-        <section class="quiz-screen quiz-result-screen" id="tela-resultado" aria-labelledby="titulo-resultado" hidden>
-          <p class="result-kicker">QUIZ CONCLUÍDO</p>
-          <h1 id="titulo-resultado">Seu resultado</h1>
-          <p class="result-quiz-title" id="resultado-quiz-titulo"></p>
-          <section class="result-card" aria-labelledby="titulo-pontuacoes">
-            <h2 id="titulo-pontuacoes">Pontuações por dimensão</h2>
-            <dl class="dimension-results" id="lista-pontuacoes"></dl>
-          </section>
-          <div class="result-actions">
-            <button class="button-primary result-back-button" id="voltar-quizzes-resultado" type="button">Voltar ao catálogo de Quizzes</button>
-          </div>
-        </section>
-
+        <div class="careers-action">
+          <button class="careers-preview-button" type="button">Visualizar Carreiras</button>
+        </div>
       </main>
     </div>
+
+    <dialog class="profile-dialog" id="profile-editor" aria-labelledby="editor-title">
+      <form id="profile-edit-form" class="editor-form">
+        <header class="dialog-header">
+          <h2 id="editor-title">Editar dados da conta</h2>
+        </header>
+        <label class="form-field" for="edit-name">Nome completo<input id="edit-name" name="name" type="text" value="{{ dashboard_nome }}" autocomplete="name" required maxlength="50" /></label>
+        <label class="form-field" for="edit-email">E-mail<input id="edit-email" name="email" type="email" value="{{ dashboard_email }}" autocomplete="email" required /></label>
+        <fieldset class="password-fields">
+          <legend>Alterar senha <span>(opcional)</span></legend>
+          <label class="form-field" for="new-password">Nova senha<input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="8" placeholder="Digite uma nova senha" /></label>
+          <label class="form-field" for="confirm-password">Confirme a nova senha<input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" minlength="8" placeholder="Repita a nova senha" /></label>
+        </fieldset>
+        <footer class="dialog-actions"><button class="button-secondary" type="button" data-close-dialog>Cancelar</button><button class="button-primary" type="submit">Salvar prévia</button></footer>
+      </form>
+    </dialog>
+    <script src="{% static 'js/dashboard-demo.js' %}" defer></script>
   </body>
 </html>

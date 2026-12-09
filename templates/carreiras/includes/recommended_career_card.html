@@ -1,0 +1,26 @@
+<article class="career-card career-card-recommended">
+  {% if afinidade != None and not demonstracao %}
+    <div class="career-card-topline">
+      <div class="career-card-meta">
+        {% if posicao %}<span class="recommendation-rank">{{ posicao|stringformat:"02d" }}</span>{% endif %}
+        <span class="career-card-affinity">Afinidade <strong>{{ afinidade|floatformat:2 }}</strong></span>
+      </div>
+    </div>
+  {% endif %}
+  <h3>{{ carreira.nome }}</h3>
+  {% if carreira.descricao %}
+    <p class="career-description">{{ carreira.descricao }}</p>
+  {% else %}
+    <p class="career-description career-description-empty">Descrição ainda não cadastrada.</p>
+  {% endif %}
+  <div class="career-dimensions" aria-label="Dimensões relacionadas">
+    {% for item in carreira.perfil.all %}
+      <span>{{ item.dimensao.nome }}</span>
+    {% empty %}
+      <span class="dimension-empty">Dimensões ainda não cadastradas</span>
+    {% endfor %}
+  </div>
+  <a class="career-card-link" href="{% url 'detalhe_carreira' carreira.id %}">
+    Conhecer carreira
+  </a>
+</article>
